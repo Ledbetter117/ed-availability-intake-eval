@@ -1,17 +1,15 @@
-# LinkedIn draft — simulation edition
+# LinkedIn draft - simulation edition
 
-I built a small, reproducible test of a practical question: can a vision model preserve the dates, availability marks and notes on a calendar?
+I set the question and the scope for a small simulation study: when a vision model reads a staff availability calendar, does it keep the dates, the availability marks and the notes intact?
 
-The new simulation uses 12 fictional calendars and 36 images. Each calendar appears in three matched conditions: typed text, a licensed handwriting font, and a degraded version of that same handwriting image. The dates include months with 28, 29, 30 and 31 days. A visible legend distinguishes a blank mark from availability.
+The study used 12 fictional calendars, each rendered three ways (typed, in a handwriting font, and as a degraded copy of the handwriting-font image), for 36 images. One local model received each image once. The plan, the reference answers, the prompt and the scorer were frozen before any model call.
 
-The plan and synthetic reference answers were frozen before model calls. The comparison unit is the calendar, and failed or incomplete responses stay in the results. The code also checks for the error that matters most to this task: turning an unavailable day into an available one.
+Exact recovery of the full calendar was 4 of 12 typed, 3 of 12 handwriting-font and 3 of 12 degraded. Fifteen of the 36 answers failed the required output format, most of them because the model returned the calendar's own codes (NOC, X, A) in place of the status words the format asked for. Which matters for anyone building this kind of intake: in the 21 answers that met the format, 607 of 618 day statuses were correct, every non-empty note came through, and no unavailable day was returned as available. The rejected answers were not scored cell by cell, so the study cannot say how well they read the images. I did that breakdown after the results were in, and the report labels it that way.
 
-The completed local-model simulation collected 36/36 first observations. Strict exact-calendar recovery was 4/12 typed, 3/12 handwriting-font, and 3/12 degraded-handwriting calendars.
+This is a simulation. A handwriting font is not a person's handwriting, and twelve calendars with one model do not support claims about real staffing or clinical use. The original human-photograph study remains a separate project.
 
-This is a simulation, not a validation study of human handwriting or real staff scheduling. Fonts and image transformations are useful controlled tests, but they do not reproduce a person's writing or intent. The original human-study work remains separate.
-
-The repository includes the images, synthetic answers, scoring code, font licenses, tests, report and numerical provenance. The software and writing were developed with AI assistance; software test controls are kept separate from actual model observations.
+The code and much of the writing were produced with AI assistance. The images, reference answers, raw model responses, tests and scoring code are all in the repository.
 
 Code and report: https://github.com/Ledbetter117/ed-availability-intake-eval
 
-Draft only. No post has been sent.
+Draft only. Not posted.

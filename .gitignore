@@ -11,6 +11,10 @@ results*/raw/
 results*/_previous/
 **/_previous/**/raw/
 
+# Multi-model runner lock files record the host name and machine identity (see SECURITY.md).
+# A lock left by a crashed run is local state, never release evidence.
+**/run.lock
+
 # Python
 __pycache__/
 *.pyc

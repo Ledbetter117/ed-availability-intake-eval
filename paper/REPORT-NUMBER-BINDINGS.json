@@ -1,0 +1,1273 @@
+{
+ "schema": "report-number-bindings/1",
+ "edition": "simulation-1.1",
+ "purpose": "Bind printed numbers of the simulation report to saved source fields; checked in the Markdown source and the PDF by tools/report_binding_check.py.",
+ "root_levels_up": 1,
+ "report": {
+  "markdown": "paper/SIMULATION-PILOT.md",
+  "pdf": "paper/SIMULATION-PILOT.pdf"
+ },
+ "identical_copies": [
+  "docs/SIMULATION-STUDY.md"
+ ],
+ "sources_module": "simulation/report_number_sources.py",
+ "source_files": [
+  "simulation/results/SCORES.json",
+  "simulation/results/ERRORS.json",
+  "simulation/results/OBSERVATIONS.json",
+  "simulation/results/EXECUTION-SUMMARY.json",
+  "simulation/results/EXECUTION-SETTINGS.json",
+  "simulation/manifest.json",
+  "simulation/evidence/CORPUS-TESTS.json",
+  "simulation/requests.json"
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "caption": "Table 1.",
+   "columns": [
+    "Item",
+    "Recorded value"
+   ],
+   "rows": [
+    {
+     "label": "Provider model label",
+     "cells": [
+      {
+       "id": "T1.model_label",
+       "col": 1,
+       "template": "{v}",
+       "slots": {
+        "v": {
+         "key": "model_label",
+         "format": "text"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Model snapshot",
+     "cells": [
+      {
+       "id": "T1.snapshot",
+       "col": 1,
+       "template": "{v}",
+       "slots": {
+        "v": {
+         "key": "snapshot",
+         "format": "text"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Weights SHA256 (BF16)",
+     "cells": [
+      {
+       "id": "T1.weights_sha",
+       "col": 1,
+       "template": "{v}",
+       "slots": {
+        "v": {
+         "key": "weights_sha",
+         "format": "text"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Vision projector SHA256",
+     "cells": [
+      {
+       "id": "T1.projector_sha",
+       "col": 1,
+       "template": "{v}",
+       "slots": {
+        "v": {
+         "key": "projector_sha",
+         "format": "text"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Requested settings",
+     "cells": [
+      {
+       "id": "T1.requested",
+       "col": 1,
+       "template": "temperature {t}; at most {m} output tokens; {o}-second timeout per request",
+       "slots": {
+        "t": {
+         "key": "temperature",
+         "format": "int"
+        },
+        "m": {
+         "key": "max_tokens",
+         "format": "int_comma"
+        },
+        "o": {
+         "key": "timeout",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Recorded load metadata",
+     "cells": [
+      {
+       "id": "T1.load",
+       "col": 1,
+       "template": "{c}-token context; {kv} KV cache; {sl} parallel slot; {d} drafter active; vision {vis}",
+       "slots": {
+        "c": {
+         "key": "context",
+         "format": "int_comma"
+        },
+        "kv": {
+         "key": "kv",
+         "format": "text",
+         "pattern": "[A-Za-z0-9_]+"
+        },
+        "sl": {
+         "key": "slots",
+         "format": "word"
+        },
+        "d": {
+         "key": "drafter",
+         "format": "text",
+         "pattern": "[A-Za-z0-9_]+"
+        },
+        "vis": {
+         "key": "vision",
+         "format": "text"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Timing",
+     "cells": [
+      {
+       "id": "T1.timing",
+       "col": 1,
+       "template": "{sec} seconds summed native generation-step time over {n} timed observations; not total study wall time",
+       "slots": {
+        "sec": {
+         "key": "gen_seconds",
+         "format": "fixed2"
+        },
+        "n": {
+         "key": "timed",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T2",
+   "caption": "Table 2.",
+   "columns": [
+    "Condition",
+    "Exact calendars /12",
+    "Wilson 95% descriptive interval",
+    "Credited statuses /354",
+    "Credited note-bearing dates /60",
+    "Unscorable calendars"
+   ],
+   "rows": [
+    {
+     "label": "typed",
+     "cells": [
+      {
+       "id": "T2.typed.exact",
+       "col": 1,
+       "template": "{n}/{d}",
+       "slots": {
+        "n": {
+         "key": "typed.exact",
+         "format": "int"
+        },
+        "d": {
+         "key": "typed.scheduled",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T2.typed.wilson",
+       "col": 2,
+       "template": "{lo}–{hi}",
+       "slots": {
+        "lo": {
+         "key": "typed.wilson_lo",
+         "format": "pct1"
+        },
+        "hi": {
+         "key": "typed.wilson_hi",
+         "format": "pct1"
+        }
+       }
+      },
+      {
+       "id": "T2.typed.statuses",
+       "col": 3,
+       "template": "{n}/{d}",
+       "slots": {
+        "n": {
+         "key": "typed.status_correct",
+         "format": "int"
+        },
+        "d": {
+         "key": "typed.status_total",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T2.typed.notes",
+       "col": 4,
+       "template": "{n}/{d}",
+       "slots": {
+        "n": {
+         "key": "typed.note_correct",
+         "format": "int"
+        },
+        "d": {
+         "key": "typed.note_total",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T2.typed.unscorable",
+       "col": 5,
+       "template": "{u}",
+       "slots": {
+        "u": {
+         "key": "typed.unscorable",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "handwriting-font",
+     "cells": [
+      {
+       "id": "T2.handwriting.exact",
+       "col": 1,
+       "template": "{n}/{d}",
+       "slots": {
+        "n": {
+         "key": "handwriting.exact",
+         "format": "int"
+        },
+        "d": {
+         "key": "handwriting.scheduled",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T2.handwriting.wilson",
+       "col": 2,
+       "template": "{lo}–{hi}",
+       "slots": {
+        "lo": {
+         "key": "handwriting.wilson_lo",
+         "format": "pct1"
+        },
+        "hi": {
+         "key": "handwriting.wilson_hi",
+         "format": "pct1"
+        }
+       }
+      },
+      {
+       "id": "T2.handwriting.statuses",
+       "col": 3,
+       "template": "{n}/{d}",
+       "slots": {
+        "n": {
+         "key": "handwriting.status_correct",
+         "format": "int"
+        },
+        "d": {
+         "key": "handwriting.status_total",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T2.handwriting.notes",
+       "col": 4,
+       "template": "{n}/{d}",
+       "slots": {
+        "n": {
+         "key": "handwriting.note_correct",
+         "format": "int"
+        },
+        "d": {
+         "key": "handwriting.note_total",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T2.handwriting.unscorable",
+       "col": 5,
+       "template": "{u}",
+       "slots": {
+        "u": {
+         "key": "handwriting.unscorable",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "degraded",
+     "cells": [
+      {
+       "id": "T2.degraded.exact",
+       "col": 1,
+       "template": "{n}/{d}",
+       "slots": {
+        "n": {
+         "key": "degraded.exact",
+         "format": "int"
+        },
+        "d": {
+         "key": "degraded.scheduled",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T2.degraded.wilson",
+       "col": 2,
+       "template": "{lo}–{hi}",
+       "slots": {
+        "lo": {
+         "key": "degraded.wilson_lo",
+         "format": "pct1"
+        },
+        "hi": {
+         "key": "degraded.wilson_hi",
+         "format": "pct1"
+        }
+       }
+      },
+      {
+       "id": "T2.degraded.statuses",
+       "col": 3,
+       "template": "{n}/{d}",
+       "slots": {
+        "n": {
+         "key": "degraded.status_correct",
+         "format": "int"
+        },
+        "d": {
+         "key": "degraded.status_total",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T2.degraded.notes",
+       "col": 4,
+       "template": "{n}/{d}",
+       "slots": {
+        "n": {
+         "key": "degraded.note_correct",
+         "format": "int"
+        },
+        "d": {
+         "key": "degraded.note_total",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T2.degraded.unscorable",
+       "col": 5,
+       "template": "{u}",
+       "slots": {
+        "u": {
+         "key": "degraded.unscorable",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T3",
+   "caption": "Table 3.",
+   "columns": [
+    "Paired comparison",
+    "Exact-calendar difference, percentage points [95% descriptive interval]",
+    "Mean status difference, percentage points [95% descriptive interval]"
+   ],
+   "rows": [
+    {
+     "label": "handwriting-font minus typed",
+     "cells": [
+      {
+       "id": "T3.hw_typed.exact",
+       "col": 1,
+       "template": "{mean} [{lo}, {hi}]",
+       "slots": {
+        "mean": {
+         "key": "hw_typed.exact_mean",
+         "format": "pp1"
+        },
+        "lo": {
+         "key": "hw_typed.exact_lo",
+         "format": "pp1"
+        },
+        "hi": {
+         "key": "hw_typed.exact_hi",
+         "format": "pp1"
+        }
+       }
+      },
+      {
+       "id": "T3.hw_typed.status",
+       "col": 2,
+       "template": "{mean} [{lo}, {hi}]",
+       "slots": {
+        "mean": {
+         "key": "hw_typed.status_mean",
+         "format": "pp1"
+        },
+        "lo": {
+         "key": "hw_typed.status_lo",
+         "format": "pp1"
+        },
+        "hi": {
+         "key": "hw_typed.status_hi",
+         "format": "pp1"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "degraded minus handwriting-font",
+     "cells": [
+      {
+       "id": "T3.deg_hw.exact",
+       "col": 1,
+       "template": "{mean} [{lo}, {hi}]",
+       "slots": {
+        "mean": {
+         "key": "deg_hw.exact_mean",
+         "format": "pp1"
+        },
+        "lo": {
+         "key": "deg_hw.exact_lo",
+         "format": "pp1"
+        },
+        "hi": {
+         "key": "deg_hw.exact_hi",
+         "format": "pp1"
+        }
+       }
+      },
+      {
+       "id": "T3.deg_hw.status",
+       "col": 2,
+       "template": "{mean} [{lo}, {hi}]",
+       "slots": {
+        "mean": {
+         "key": "deg_hw.status_mean",
+         "format": "pp1"
+        },
+        "lo": {
+         "key": "deg_hw.status_lo",
+         "format": "pp1"
+        },
+        "hi": {
+         "key": "deg_hw.status_hi",
+         "format": "pp1"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "degraded minus typed",
+     "cells": [
+      {
+       "id": "T3.deg_typed.exact",
+       "col": 1,
+       "template": "{mean} [{lo}, {hi}]",
+       "slots": {
+        "mean": {
+         "key": "deg_typed.exact_mean",
+         "format": "pp1"
+        },
+        "lo": {
+         "key": "deg_typed.exact_lo",
+         "format": "pp1"
+        },
+        "hi": {
+         "key": "deg_typed.exact_hi",
+         "format": "pp1"
+        }
+       }
+      },
+      {
+       "id": "T3.deg_typed.status",
+       "col": 2,
+       "template": "{mean} [{lo}, {hi}]",
+       "slots": {
+        "mean": {
+         "key": "deg_typed.status_mean",
+         "format": "pp1"
+        },
+        "lo": {
+         "key": "deg_typed.status_lo",
+         "format": "pp1"
+        },
+        "hi": {
+         "key": "deg_typed.status_hi",
+         "format": "pp1"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T4",
+   "caption": "Table 4.",
+   "columns": [
+    "Condition",
+    "Contract-passing calendars",
+    "Statuses correct",
+    "Exact calendars"
+   ],
+   "rows": [
+    {
+     "label": "typed",
+     "cells": [
+      {
+       "id": "T4.typed.n",
+       "col": 1,
+       "template": "{n}",
+       "slots": {
+        "n": {
+         "key": "valid.typed.n",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.typed.statuses",
+       "col": 2,
+       "template": "{c}/{t} ({p})",
+       "slots": {
+        "c": {
+         "key": "valid.typed.status_correct",
+         "format": "int"
+        },
+        "t": {
+         "key": "valid.typed.status_total",
+         "format": "int"
+        },
+        "p": {
+         "key": "valid.typed.status_ratio",
+         "format": "pct1"
+        }
+       }
+      },
+      {
+       "id": "T4.typed.exact",
+       "col": 3,
+       "template": "{e}",
+       "slots": {
+        "e": {
+         "key": "valid.typed.exact",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "handwriting-font",
+     "cells": [
+      {
+       "id": "T4.handwriting.n",
+       "col": 1,
+       "template": "{n}",
+       "slots": {
+        "n": {
+         "key": "valid.handwriting.n",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.handwriting.statuses",
+       "col": 2,
+       "template": "{c}/{t} ({p})",
+       "slots": {
+        "c": {
+         "key": "valid.handwriting.status_correct",
+         "format": "int"
+        },
+        "t": {
+         "key": "valid.handwriting.status_total",
+         "format": "int"
+        },
+        "p": {
+         "key": "valid.handwriting.status_ratio",
+         "format": "pct1"
+        }
+       }
+      },
+      {
+       "id": "T4.handwriting.exact",
+       "col": 3,
+       "template": "{e}",
+       "slots": {
+        "e": {
+         "key": "valid.handwriting.exact",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "degraded",
+     "cells": [
+      {
+       "id": "T4.degraded.n",
+       "col": 1,
+       "template": "{n}",
+       "slots": {
+        "n": {
+         "key": "valid.degraded.n",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.degraded.statuses",
+       "col": 2,
+       "template": "{c}/{t} ({p})",
+       "slots": {
+        "c": {
+         "key": "valid.degraded.status_correct",
+         "format": "int"
+        },
+        "t": {
+         "key": "valid.degraded.status_total",
+         "format": "int"
+        },
+        "p": {
+         "key": "valid.degraded.status_ratio",
+         "format": "pct1"
+        }
+       }
+      },
+      {
+       "id": "T4.degraded.exact",
+       "col": 3,
+       "template": "{e}",
+       "slots": {
+        "e": {
+         "key": "valid.degraded.exact",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "all",
+     "cells": [
+      {
+       "id": "T4.all.n",
+       "col": 1,
+       "template": "{n}",
+       "slots": {
+        "n": {
+         "key": "valid.all.n",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.all.statuses",
+       "col": 2,
+       "template": "{c}/{t} ({p})",
+       "slots": {
+        "c": {
+         "key": "valid.all.status_correct",
+         "format": "int"
+        },
+        "t": {
+         "key": "valid.all.status_total",
+         "format": "int"
+        },
+        "p": {
+         "key": "valid.all.status_ratio",
+         "format": "pct1"
+        }
+       }
+      },
+      {
+       "id": "T4.all.exact",
+       "col": 3,
+       "template": "{e}",
+       "slots": {
+        "e": {
+         "key": "valid.all.exact",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "prose": [
+  {
+   "id": "P01",
+   "section": "Abstract",
+   "template": "{cal} latent calendars, selected with seed {seed}, were each rendered three ways",
+   "slots": {
+    "cal": {
+     "key": "calendars",
+     "format": "Word"
+    },
+    "seed": {
+     "key": "seed",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "P02",
+   "section": "Abstract",
+   "template": "This gave {img} images and {cells} date cells per condition.",
+   "slots": {
+    "img": {
+     "key": "images",
+     "format": "int"
+    },
+    "cells": {
+     "key": "cells_per_condition",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "P03",
+   "section": "Abstract",
+   "template": "All {obs} scheduled first observations were collected. Exact recovery was {te}/{ts} typed, {he}/{hs} handwriting-font and {de}/{ds} degraded.",
+   "slots": {
+    "obs": {
+     "key": "observed",
+     "format": "int"
+    },
+    "te": {
+     "key": "typed.exact",
+     "format": "int"
+    },
+    "ts": {
+     "key": "typed.scheduled",
+     "format": "int"
+    },
+    "he": {
+     "key": "handwriting.exact",
+     "format": "int"
+    },
+    "hs": {
+     "key": "handwriting.scheduled",
+     "format": "int"
+    },
+    "de": {
+     "key": "degraded.exact",
+     "format": "int"
+    },
+    "ds": {
+     "key": "degraded.scheduled",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "P04",
+   "section": "Abstract",
+   "template": "{inv} of the {obs} responses failed the strict output contract and count as primary failures.",
+   "slots": {
+    "inv": {
+     "key": "invalid",
+     "format": "Word"
+    },
+    "obs": {
+     "key": "observed",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "P05",
+   "section": "Abstract",
+   "template": "{sf} of these returned the calendar's printed codes ({codes}) where the contract required status words, and {df} omitted a date.",
+   "slots": {
+    "sf": {
+     "key": "status_fail",
+     "format": "Word"
+    },
+    "codes": {
+     "key": "codes_by_frequency",
+     "format": "text",
+     "pattern": "[A-Z, ]+?"
+    },
+    "df": {
+     "key": "dateset_fail",
+     "format": "word"
+    }
+   }
+  },
+  {
+   "id": "P06",
+   "section": "Abstract",
+   "template": "the {valid} responses that passed the contract, {sc} of {st} statuses ({sp}) and all {notes} non-empty day notes were correct, and no unavailable day was returned as available.",
+   "slots": {
+    "valid": {
+     "key": "valid",
+     "format": "int"
+    },
+    "sc": {
+     "key": "valid.all.status_correct",
+     "format": "int"
+    },
+    "st": {
+     "key": "valid.all.status_total",
+     "format": "int"
+    },
+    "sp": {
+     "key": "valid.all.status_ratio",
+     "format": "pct1"
+    },
+    "notes": {
+     "key": "valid.notes_all_correct",
+     "format": "int"
+    }
+   },
+   "requires": [
+    "valid.unavailable_if_no_flips"
+   ]
+  },
+  {
+   "id": "P07",
+   "section": "Abstract",
+   "template": "The flip counts of the {inv} invalid responses are unknown.",
+   "slots": {
+    "inv": {
+     "key": "invalid",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "P08",
+   "section": "Section 3",
+   "template": "{img} images containing {cells} date cells per condition and {total} rendered date cells overall.",
+   "slots": {
+    "img": {
+     "key": "images",
+     "format": "int"
+    },
+    "cells": {
+     "key": "cells_per_condition",
+     "format": "int"
+    },
+    "total": {
+     "key": "cells_total",
+     "format": "int_comma"
+    }
+   }
+  },
+  {
+   "id": "P09",
+   "section": "Section 4",
+   "template": "Outcome counts: {oc}; finish reasons: {fr}.",
+   "slots": {
+    "oc": {
+     "key": "outcomes_json",
+     "format": "json"
+    },
+    "fr": {
+     "key": "finish_json",
+     "format": "json"
+    }
+   }
+  },
+  {
+   "id": "P10",
+   "section": "Section 5",
+   "template": "{draws} resamples of the {cal} calendar clusters",
+   "slots": {
+    "draws": {
+     "key": "bootstrap_draws",
+     "format": "int_comma"
+    },
+    "cal": {
+     "key": "calendars",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "P11",
+   "section": "Section 6.1",
+   "template": "There were {ne} non-exact calendars. Extraction-failure categories: {fj}.",
+   "slots": {
+    "ne": {
+     "key": "nonexact",
+     "format": "int"
+    },
+    "fj": {
+     "key": "failure_json",
+     "format": "json"
+    }
+   }
+  },
+  {
+   "id": "P12",
+   "section": "Section 6.1",
+   "template": "Typed: {f} unavailable-to-available flips in scorable responses; {u} unscorable calendars whose flip counts are unknown.",
+   "slots": {
+    "f": {
+     "key": "typed.flips",
+     "format": "int"
+    },
+    "u": {
+     "key": "typed.unscorable",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "P13",
+   "section": "Section 6.1",
+   "template": "Handwriting-font: {f} unavailable-to-available flips in scorable responses; {u} unscorable calendars whose flip counts are unknown.",
+   "slots": {
+    "f": {
+     "key": "handwriting.flips",
+     "format": "int"
+    },
+    "u": {
+     "key": "handwriting.unscorable",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "P14",
+   "section": "Section 6.1",
+   "template": "Degraded: {f} unavailable-to-available flips in scorable responses; {u} unscorable calendars whose flip counts are unknown.",
+   "slots": {
+    "f": {
+     "key": "degraded.flips",
+     "format": "int"
+    },
+    "u": {
+     "key": "degraded.unscorable",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "P15",
+   "section": "Section 6.2",
+   "template": "The strict schema gate rejected {inv} responses: {sf} used literal printed codes such as NOC, A or X where the contract required NIGHT, AVAILABLE or UNAVAILABLE; {df} omitted {date}.",
+   "slots": {
+    "inv": {
+     "key": "invalid",
+     "format": "int"
+    },
+    "sf": {
+     "key": "status_fail",
+     "format": "int"
+    },
+    "df": {
+     "key": "dateset_fail",
+     "format": "word"
+    },
+    "date": {
+     "key": "omitted_date",
+     "format": "text",
+     "pattern": "[A-Z][a-z]+ [0-9]{1,2}, [0-9]{4}"
+    }
+   }
+  },
+  {
+   "id": "P16",
+   "section": "Section 6.2",
+   "template": "The {sf} status failures contained {ct} non-contract status values: NOC {noc}, X {x} and A {a}.",
+   "slots": {
+    "sf": {
+     "key": "status_fail",
+     "format": "int"
+    },
+    "ct": {
+     "key": "codes_total",
+     "format": "int"
+    },
+    "noc": {
+     "key": "code.NOC",
+     "format": "int"
+    },
+    "x": {
+     "key": "code.X",
+     "format": "int"
+    },
+    "a": {
+     "key": "code.A",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "P17",
+   "section": "Section 6.2",
+   "template": "{n3} calendars ({l3}) were invalid in all three renderings. {l2} was invalid in two renderings and {l1} in one.",
+   "slots": {
+    "n3": {
+     "key": "invalid_all3_count",
+     "format": "Word"
+    },
+    "l3": {
+     "key": "invalid_all3_list",
+     "format": "text",
+     "pattern": "[A-Z0-9, ]+?"
+    },
+    "l2": {
+     "key": "invalid_two_list",
+     "format": "text",
+     "pattern": "[A-Z0-9, ]+?"
+    },
+    "l1": {
+     "key": "invalid_one_list",
+     "format": "text",
+     "pattern": "[A-Z0-9, ]+?"
+    }
+   }
+  },
+  {
+   "id": "P18",
+   "section": "Section 6.3",
+   "template": "It describes the {valid} responses that passed the contract",
+   "slots": {
+    "valid": {
+     "key": "valid",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "P19",
+   "section": "Section 6.3",
+   "template": "Among these {valid} responses, all {notes} non-empty day notes and all {glob} global-note lists were reproduced exactly.",
+   "slots": {
+    "valid": {
+     "key": "valid",
+     "format": "int"
+    },
+    "notes": {
+     "key": "valid.notes_all_correct",
+     "format": "int"
+    },
+    "glob": {
+     "key": "valid.globals_all_exact",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "P20",
+   "section": "Section 6.3",
+   "template": "All {nm} day-note mismatches were notes added to dates whose gold note was empty: {cp} repeated a note from another date in the same calendar",
+   "slots": {
+    "nm": {
+     "key": "note_mismatches_all_added",
+     "format": "word"
+    },
+    "cp": {
+     "key": "added.copied",
+     "format": "word"
+    }
+   }
+  },
+  {
+   "id": "P21",
+   "section": "Section 6.3",
+   "template": "(in one {cond} {mo} calendar, '{note}' from {mo2} {fr} was also assigned to {mo3} {to}), {cl} placed the status code {code} in the note field of an {st} date, and {ot} added '{otxt}', text that does not appear in that calendar's gold notes.",
+   "slots": {
+    "cond": {
+     "key": "swap_condition",
+     "format": "text",
+     "pattern": "[a-z-]+"
+    },
+    "mo": {
+     "key": "swap_month",
+     "format": "text",
+     "pattern": "[A-Z][a-z]+"
+    },
+    "note": {
+     "key": "swap_note",
+     "format": "text",
+     "pattern": "[^']+"
+    },
+    "mo2": {
+     "key": "swap_month",
+     "format": "text",
+     "pattern": "[A-Z][a-z]+"
+    },
+    "fr": {
+     "key": "swap_from_day",
+     "format": "int"
+    },
+    "mo3": {
+     "key": "swap_month",
+     "format": "text",
+     "pattern": "[A-Z][a-z]+"
+    },
+    "to": {
+     "key": "swap_to_day",
+     "format": "int"
+    },
+    "cl": {
+     "key": "added.code",
+     "format": "word"
+    },
+    "code": {
+     "key": "added.code_letter",
+     "format": "text",
+     "pattern": "[A-Z]+"
+    },
+    "st": {
+     "key": "added.code_status",
+     "format": "text",
+     "pattern": "[A-Z_]+"
+    },
+    "ot": {
+     "key": "added.other",
+     "format": "word"
+    },
+    "otxt": {
+     "key": "added.other_text",
+     "format": "text",
+     "pattern": "[^']+"
+    }
+   }
+  },
+  {
+   "id": "P22",
+   "section": "Section 6.3",
+   "template": "{bl} of the {sm} status mismatches occurred on blank (NOT_SPECIFIED) dates, which were returned as AVAILABLE {av} times, UNAVAILABLE {un} times and PM {pm} times",
+   "slots": {
+    "bl": {
+     "key": "blank_mismatches",
+     "format": "Word"
+    },
+    "sm": {
+     "key": "status_mismatches",
+     "format": "int"
+    },
+    "av": {
+     "key": "blank_to.AVAILABLE",
+     "format": "word"
+    },
+    "un": {
+     "key": "blank_to.UNAVAILABLE",
+     "format": "word"
+    },
+    "pm": {
+     "key": "blank_to.PM",
+     "format": "word"
+    }
+   }
+  },
+  {
+   "id": "P23",
+   "section": "Section 6.3",
+   "template": "The {ord} was {other}.",
+   "slots": {
+    "ord": {
+     "key": "status_mismatches",
+     "format": "ordinal"
+    },
+    "other": {
+     "key": "other_mismatch",
+     "format": "text",
+     "pattern": "[^.]+"
+    }
+   }
+  },
+  {
+   "id": "P24",
+   "section": "Section 6.3",
+   "template": "None of the {ua} unavailable days in these responses was returned as available.",
+   "slots": {
+    "ua": {
+     "key": "valid.unavailable_if_no_flips",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "P25",
+   "section": "Section 6.3",
+   "template": "driven largely by which responses passed the contract ({c1}, {c2} and {c3} contract-passing calendars).",
+   "slots": {
+    "c1": {
+     "key": "valid.typed.n",
+     "format": "int"
+    },
+    "c2": {
+     "key": "valid.handwriting.n",
+     "format": "int"
+    },
+    "c3": {
+     "key": "valid.degraded.n",
+     "format": "int"
+    }
+   }
+  }
+ ],
+ "not_bound": [
+  "Column headers are compared as printed text; their denominators (/12, /354, /60) are bound through the cells.",
+  "Table 1 row labels, including \"(BF16)\", and the descriptive \"Not recorded\" row.",
+  "Retained design and procedure numbers stated as text outside the listed claims, such as 2024-2032, the six statuses, five day notes, two global notes, four fonts, 600-second timeout in section 8, and 67 frozen files, 11 test methods and 36 PNG decodes in section 6.4. These are mapped descriptively in simulation/NUMERICAL-SOURCES.json.",
+  "Figure 1 pixels (the PNG is byte-identical to simulation-1.0).",
+  "References and links."
+ ]
+}

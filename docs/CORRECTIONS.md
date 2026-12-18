@@ -66,7 +66,7 @@ A benchmark on which a frontier model scores perfectly **cannot rank frontier mo
 
 `README.md` described the project as *"Stdlib-only Python (matplotlib needed only for charts)."* `generate_dataset.py:20` imports PIL. A reader following the README's first instruction got `ModuleNotFoundError`.
 
-**What changed.** A `requirements.txt` (`Pillow==10.4.0`, pinned; `matplotlib`), and the README now states the real dependency.
+**What changed.** A `requirements.txt` (`Pillow==10.4.0` at v1.1; later upgraded to `Pillow==13.0.0` in the security repair and `requirements-release-env.lock.txt`, plus `matplotlib`), and the README now states the real dependency.
 
 ---
 
@@ -114,6 +114,6 @@ It was caught by an adversarial review pass *before* publication, not by the aut
 
 ## Provenance
 
-The untyped figures above reproduce from `results/metrics.json` and `results_haiku/metrics.json`. The typed counts come from the typed scorer, which is not yet in this repository; it ships with the probe code. Until then the typed counts are published as data in `typed_errors.json` and `calendar_level.csv`. Model strings of record are **`claude-sonnet-5`** and **`claude-haiku-4-5`** — the exact strings in those files. (An earlier draft wrote "claude-haiku", which appears in neither. Corrected.)
+The untyped figures above reproduce from `results/metrics.json` and `results_haiku/metrics.json`. *(Historical v1.1 note: when first written, the typed scorer shipped separately with probe code; it is now integrated in `run_eval.py` / `probe/` per Correction 7 above, and historical typed counts remain published in `typed_errors.json` and `calendar_level.csv`.)* Model strings of record are **`claude-sonnet-5`** and **`claude-haiku-4-5`** — the exact strings in those files. (An earlier draft wrote "claude-haiku", which appears in neither. Corrected.)
 
 See also: [`METHODS.md`](METHODS.md) · [`LIMITATIONS.md`](LIMITATIONS.md) · [`PROBE.md`](PROBE.md) · `../analysis-v2.md`

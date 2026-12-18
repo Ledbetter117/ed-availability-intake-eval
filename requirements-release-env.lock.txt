@@ -1,0 +1,20 @@
+# Resolved versions used to build and check edition simulation-1.1 on 21 November 2026
+# (CPython 3.12.16, Linux x86_64): the union of requirements.txt, requirements-guard.txt and
+# simulation/requirements-report.txt, with every transitive package pinned. Use it as a constraints file:
+#   python -m pip install -r requirements.txt -r requirements-guard.txt -r simulation/requirements-report.txt -c requirements-release-env.lock.txt
+# It is a record for reproduction, not a new runtime requirement. CI audits it with pip-audit.
+charset-normalizer==3.5.2
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.68.0
+kiwisolver==1.5.1
+matplotlib==3.11.2
+numpy==2.5.5
+packaging==26.3
+pillow==13.0.0
+pyparsing==3.3.3
+pypdf==6.21.4
+python-dateutil==4.0.0
+pyyaml==6.0.3
+reportlab==4.4.9
+tzdata==2026.6

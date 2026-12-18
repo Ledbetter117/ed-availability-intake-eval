@@ -3,7 +3,11 @@ A documented, synthetic-data evaluation of how accurately a vision LLM turns a f
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue) ![Data](https://img.shields.io/badge/benchmark%20data-100%25%20synthetic-green) ![License](https://img.shields.io/badge/license-MIT-lightgrey) ![Simulation](https://img.shields.io/badge/simulation-local%20vision-orange)
 
-**Author:** Galen Coulter-Ledbetter, RN, Paramedic · working ED nurse · Paramedic licensure held in Florida · military medical education and readiness leadership · daily multi-EHR and clinical-AI user.
+**Author:** Galen Coulter-Ledbetter, RN, Paramedic · working ED nurse · Paramedic licensure held in Florida · military medical education and readiness leadership.
+
+**Built with** AI-assisted coding. Concept and scope are the author's; every correction is in [`docs/CORRECTIONS.md`](docs/CORRECTIONS.md).
+
+**Paired portfolio repository:** [ED Roster Gap Lab (`ed-roster-gap-lab`)](https://github.com/Ledbetter117/ed-roster-gap-lab) — downstream ten-rule synthetic staffing detector & two-model agreement study.
 
 | The input | The question |
 |---|---|
@@ -15,12 +19,22 @@ A documented, synthetic-data evaluation of how accurately a vision LLM turns a f
 
 The 2026-11-03 scope amendment adds a finite, paired simulation study: twelve fictional calendars, each rendered as typed text, handwriting-font text and a degraded version of that same handwriting image. All four month lengths and four licensed handwriting fonts are included. Blank availability marks have an explicit NOT_SPECIFIED meaning. The plan, truth, prompt, scorer and image bytes were frozen before model calls.
 
-The completed local-model simulation collected 36/36 first observations. Strict exact-calendar recovery was 4/12 typed, 3/12 handwriting-font, and 3/12 degraded-handwriting calendars. The simulation edition has its own completion scope. The preserved original human photograph/intent study is future work outside this edition; generated fonts do not stand in for human-study evidence.
+The completed local-model simulation (`unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF`) collected 36/36 first observations. Strict exact-calendar recovery was **4/12 typed**, **3/12 handwriting-font**, and **3/12 degraded**. Fifteen of 36 responses failed the strict JSON output contract (14 returned printed codes `NOC`, `A`, `X` instead of required enum words; 1 omitted `2032-02-01`) and received zero cell credit; among the 21 contract-passing responses, `607/618` statuses (`98.2%`, post hoc) were correct with `0` `UNAVAILABLE->available` flips (`15` unscorable flip counts remain unmeasured in primary scoring). The simulation edition has its own completion scope; the preserved original human photograph/intent study is future work outside this edition.
+
+| Condition | Exact calendars (/12) | Credited statuses (/354) | Unscorable | Critical flips (scorable only) |
+| :--- | ---: | ---: | ---: | ---: |
+| `typed` | 4/12 | 203/354 | 5 | 0 (5 unknown) |
+| `handwriting-font` | 3/12 | 231/354 | 4 | 0 (4 unknown) |
+| `degraded` | 3/12 | 173/354 | 6 | 0 (6 unknown) |
+
+<p><img src="simulation/results/paired-results.png" width="760" alt="Paired simulation results across typed, handwriting-font, and degraded calendar conditions"></p>
+
+Report edition simulation-1.1 (release `simulation-2026-11-21`) revises the written report to 8 pages. It adds research questions, related work, a model identification table and labelled post hoc analyses, and binds 65 printed claims to the saved results ([`paper/REPORT-NUMBER-BINDINGS.json`](paper/REPORT-NUMBER-BINDINGS.json), checked by `tools/report_binding_check.py` in Markdown and PDF with 12 binding tests: 1 clean pass + 11 deliberate-failure controls). Study data, observations, and scores are unchanged.
 
 - [Simulation study and results](docs/SIMULATION-STUDY.md) · [Written report](paper/SIMULATION-PILOT.md) · [PDF](paper/SIMULATION-PILOT.pdf)
 - [Frozen simulation data and reproduction](simulation/README.md) · [Prospective plan](simulation/PLAN.md)
 - [Software release and study scope](docs/RELEASE-STATUS.md) · [Historical technical report](paper/TECHNICAL-REPORT.md)
-- [Historical numerical source map](docs/NUMERICAL-SOURCE-MAP.json) · [Simulation numerical sources](simulation/NUMERICAL-SOURCES.json)
+- [Historical numerical source map](docs/NUMERICAL-SOURCE-MAP.json) · [Simulation numerical sources](simulation/NUMERICAL-SOURCES.json) · [Report number bindings](paper/REPORT-NUMBER-BINDINGS.json) · [Release notes](RELEASE-NOTES.md)
 
 The current simulation schema uses AVAILABLE, AM, PM, NIGHT, UNAVAILABLE and NOT_SPECIFIED. A blank mark means NOT_SPECIFIED. Every true date is required, and notes are exact matches. See [the frozen prompt](simulation/PROMPT.txt) and [strict scorer](simulation/score_simulation.py). The older five-status schema and normalized-note metrics below describe the historical benchmark only.
 
@@ -31,9 +45,14 @@ The historical model names below are the exact labels in saved records; provider
 ```sh
 python -m pip install -r requirements.txt
 python -B tools/run_checks.py
+
+# Verify all 65 bound report numbers (Markdown + PDF) and 12 binding tests (1 clean pass + 11 failure controls):
+python -m pip install -r requirements-guard.txt -r simulation/requirements-report.txt -c requirements-release-env.lock.txt
+python -B tools/report_binding_check.py paper/REPORT-NUMBER-BINDINGS.json
+python -B -m unittest discover -v -s tools -p test_report_binding_check.py
 ```
 
-These checks use saved public data and synthetic responses, including temporary local HTTP fixtures. They do not call a model service. Missing private/reference evidence is printed as UNVERIFIED. See the [release review](docs/RELEASE-REVIEW.md) for the independently checked scope.
+These checks use saved public data and synthetic responses, including temporary local HTTP fixtures. They do not call a model service. Missing private/reference evidence is printed as UNVERIFIED. See the [release review](docs/RELEASE-REVIEW.md) for the scope that a separate AI review session checked.
 
 ## Historical results
 
@@ -111,16 +130,16 @@ Per case, then aggregated per slice and overall:
 Python 3.11+ with **Pillow** (`pip install -r requirements.txt`); matplotlib only for charts. Current dependencies include security fixes and differ from the historical rendering environment. Use the committed images for the historical benchmark; a new render is not claimed to be pixel-identical. Extraction never sees gold labels. Scoring never calls the API unless the optional `--judge` flag is set; no published result uses it, and when it is set the judge sees the gold note. Credentials are supplied through environment variables. The transports redact exact credential echoes and reject reflected successful responses before scoring. See [SECURITY.md](SECURITY.md) for the input and privacy boundaries.
 
 ```bash
-python3 generate_dataset.py --n 40 --seed 7     # rebuild the dataset (or use data/ as shipped)
+python generate_dataset.py --n 40 --seed 7     # rebuild the dataset (or use data/ as shipped)
 
 export ANTHROPIC_API_KEY=...                     # or OPENAI_API_KEY for gpt-* models
-python3 run_eval.py --model claude-sonnet-5 --limit 4   # cheap sanity run first
-python3 run_eval.py --model claude-sonnet-5             # full 40-case run
-python3 run_eval.py --model claude-haiku-4-5 --out ./results_haiku   # second-model run, as published
-python3 run_eval.py --model gpt-4o                       # provider inferred from model string (claude*, gpt*, o<N>*; other names are refused before any call)
+python run_eval.py --model claude-sonnet-5 --limit 4   # historical saved model string; supply a current model ID for live runs
+python run_eval.py --model claude-sonnet-5             # full 40-case historical example
+python run_eval.py --model claude-haiku-4-5 --out ./results_haiku   # second-model run, as published
+python run_eval.py --model gpt-4o                       # provider inferred from model string (claude*, gpt*, o<N>*; other names are refused before any call)
 
-python3 make_charts.py                           # renders results/charts/*.png
-python3 make_charts.py --results ./results_haiku # charts for the second-model run
+python make_charts.py                           # renders results/charts/*.png
+python make_charts.py --results ./results_haiku # charts for the second-model run
 ```
 Outputs: `results/metrics.json` (aggregates), `results/per_case.csv` (row-level), `results/summary.md` (README-ready table), `results/run_status.json` (COMPLETE / INCOMPLETE / FAILED, with the exit code), `results/raw/` (raw model output per case, gitignored). A rerun first moves the previous run's outputs to `results/_previous/<UTC time>/`; nothing is deleted, and `.gitignore` keeps the archived raw output out of commits too.
 
@@ -128,8 +147,8 @@ Exit codes: `0` complete with at least one scored case · `1` no model answer (F
 
 How to verify, without an API key or a model call:
 ```bash
-python3 tests/test_harness.py                       # exits 0 only if every check ran and passed
-python3 tests/test_harness.py --allow-unverified    # a public checkout: re-scoring needs the gitignored raw responses
+python tests/test_harness.py --allow-unverified    # public checkout: re-scoring needs gitignored historical raw responses
+python tests/test_harness.py                       # strict mode (exits 2 on public checkout; requires archived private raw files)
 ```
 
 *Cross-provider note:* the Anthropic path is exercised in the published run. **The OpenAI path is implemented to spec and untested** — it has never been executed. The probe as first registered made its CLOSE branch depend on it; [`docs/PROBE-AMENDMENT-01.md`](docs/PROBE-AMENDMENT-01.md) retires that branch. No photograph-probe result is reported here. The OpenAI path will be exercised on a small case set before any published result relies on it.
@@ -138,10 +157,10 @@ python3 tests/test_harness.py --allow-unverified    # a public checkout: re-scor
 AM/PM/NOC confusion · date–cell misalignment (off-by-one weeks) · ambiguous-mark misreads · skew/rotation drops · faint-mark omissions · handwriting misreads · note truncation · invented notes. Each observed failure gets a concrete case in [`analysis.md`](analysis.md) with the **operational consequence stated in staffing terms**.
 
 ## Proposed guardrails (the clinician's recommendations)
-Per-day confidence scores routing low-confidence cells to human confirm · **employee e-confirmation** of the parsed result before it enters the scheduler (closes the loop on the dangerous flip) · schema + sanity validators (reject a parse that marks a whole month AVAILABLE) · re-prompt or second-model vote on low-confidence cells.
+Per-day confidence scores routing low-confidence cells to human confirm · **employee e-confirmation** of the parsed result before it enters the scheduler (closes the loop on the UNAVAILABLE-to-available flip) · schema + sanity validators (reject a parse that marks a whole month AVAILABLE) · re-prompt or second-model vote on low-confidence cells.
 
 ## Why an eval, not just a demo
-A working tool proves *"I can build."* An eval demonstrates how to define a task, measure observed errors, and explain the limits of those measurements. Those skills are relevant to clinical-AI review and validation roles; this artifact does not establish clinical safety. The transferable part is the measurement discipline — typed error classes, denominators, chance floors, pre-registered decision rules, and a published account of where the instrument was wrong. **The extraction task is narrower than general clinical document intake:** a fixed 31-cell grid with a five-symbol closed vocabulary and machine-generated ground truth, against unbounded layouts, open vocabulary, real PHI and human-adjudicated labels.
+A working tool proves *"I can build."* An eval demonstrates how to define a task, measure observed errors, and explain the limits of those measurements. Those skills are relevant to clinical-AI review and validation roles; this artifact does not establish clinical safety. The transferable part is the measurement discipline — typed error classes, denominators, chance floors, pre-registered decision rules, and a published account of where the instrument was wrong. **The extraction task is narrower than general clinical document intake:** bounded synthetic monthly grids (a 31-day five-symbol vocabulary in the historical 40-case benchmark; 28–31-day months with a six-symbol closed vocabulary including `NOT_SPECIFIED` in the November simulation edition) and machine-generated ground truth, against unbounded layouts, open vocabulary, real PHI and human-adjudicated labels.
 
 ## Product vision (what this is the front door of)
 A possible future project is an ED scheduling system that ingests availability in whatever form it arrives, maps the scheduling period, projects daily assignments, adapts to callouts / census swings / travel-contract turnover / orientation double-assignments, and surfaces holes before they happen. That's a constraint-optimization + integration build. **This eval measures transcription errors in a bounded synthetic intake task** — an optimizer fed bad intake produces confidently wrong schedules.
@@ -155,34 +174,35 @@ Synthetic calendars — even the handwritten slice — are cleaner and more unif
 ```
 ed-availability-intake-eval/
 ├── README.md
-├── LICENSE                # MIT (bundled font: SIL OFL 1.1, see assets/fonts/OFL.txt)
-├── generate_dataset.py    # synthetic calendars + ground-truth JSON (seeded, reproducible)
-├── run_eval.py            # extraction harness + scoring (Anthropic | OpenAI)
-├── make_charts.py         # results charts (matplotlib)
-├── assets/fonts/          # Patrick Hand (OFL 1.1) for the handwritten slice
-├── data/                  # 40 generated images + .gold.json (regenerable)
-├── results/               # claude-sonnet-5 run: metrics.json, per_case.csv, summary.md, charts/
-├── results_haiku/         # claude-haiku-4-5 run: same layout
+├── RELEASE-NOTES.md       # simulation-1.1, simulation-1.0, and software-2026-11-03 history
+├── SECURITY.md            # security reporting + run.lock ignore scope
+├── LICENSE                # MIT (6 bundled font files across 5 families; notices in assets/fonts/ & simulation/assets/fonts/)
+├── simulation/            # frozen 12x3 simulation inputs, scorer, observations, 5 simulation fonts
+├── paper/                 # SIMULATION-PILOT.md/.pdf, REPORT-NUMBER-BINDINGS.json, TECHNICAL-REPORT.md/.pdf
+├── tools/                 # run_checks.py, report_binding_check.py, public_release_guard.py
+├── mmeval/                # guarded local/cloud runner, transport, lock & resumption harness
+├── tests/                 # offline software verification & security suites
+├── generate_dataset.py    # historical 40-case synthetic generator (seeded, reproducible)
+├── run_eval.py            # historical extraction harness + scoring (Anthropic | OpenAI)
+├── make_charts.py         # historical results charts (matplotlib)
+├── assets/fonts/          # Patrick Hand (OFL 1.1) for the historical handwritten slice
+├── data/                  # 40 generated historical images + .gold.json
+├── results/               # historical claude-sonnet-5 summary & charts
+├── results_haiku/         # historical claude-haiku-4-5 summary & charts
 ├── V2_TIER_DESIGN.md      # next difficulty tier (v1 frozen; Sonnet saturated it)
-├── analysis.md            # failure-mode writeup traced to per_case.csv rows
-├── analysis-v2.md         # metric audit: typed error split, corrected Finding 2, calendar-level CIs
-├── typed_errors.json      # per-model totals for every error type
-├── calendar_level.csv     # per-calendar rates and uncertainty
-├── requirements.txt
-└── docs/                  # METHODS · CORRECTIONS · LIMITATIONS · PROBE (pre-registration)
+├── analysis.md / analysis-v2.md / typed_errors.json / calendar_level.csv
+├── requirements.txt / requirements-guard.txt / requirements-audit.txt / requirements-release-env.lock.txt
+└── docs/                  # METHODS · CORRECTIONS · LIMITATIONS · SIMULATION-STUDY · PROBE
 ```
 
 ## Roadmap
-- [x] Spec + synthetic generator
-- [x] 40-case dataset across 4 difficulty slices (incl. handwritten)
-- [x] Extraction + scoring harness, dual-provider
-- [x] Scored run + charts (claude-sonnet-5 + claude-haiku-4-5, 2026-08-13)
-- [x] Failure-mode analysis + guardrails (`analysis.md`)
-- [x] **Metric audit and correction** — `analysis-v2.md` + `docs/CORRECTIONS.md` (2026-09)
-- [x] **Methods, limitations and a pre-registered probe** — `docs/` (2026-09)
-- [ ] Run-to-run variance check
+- [x] Spec + historical 40-case synthetic generator & scored benchmark (2026-08)
+- [x] Metric audit, corrections, methods, limitations, and pre-registered probe (`docs/`, 2026-09)
+- [x] Paired local-model simulation edition `simulation-1.0` (`36/36` observations, `simulation-2026-11-03`)
+- [x] Editorial & number-bound report edition `simulation-1.1` (`65` bound claims; `12` binding tests: `1` clean pass + `11` failure controls, `simulation-2026-11-21`)
+- [ ] Run-to-run variance check across multiple model families
+- [ ] Preserved original human handwriting photograph/intent study (separate future study)
 - [ ] v2 difficulty tier — Sonnet saturated v1 (design: `V2_TIER_DESIGN.md`)
-- [ ] Automated harness search over this eval — can an optimized harness close the Haiku→Sonnet gap? (candidate method: Meta-Harness; no affiliation with its authors)
 
 **Independence:** developed on personal time and personal equipment. No employer data, systems, or resources were used, and no employer is identified. Views are the author's own.
 

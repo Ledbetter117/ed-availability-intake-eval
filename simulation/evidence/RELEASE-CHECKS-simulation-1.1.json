@@ -1,0 +1,101 @@
+{
+  "edition": "simulation-1.1",
+  "date": "2026-11-21",
+  "note": "Release checks for edition simulation-1.1. RELEASE-CHECKS.json describes the simulation-1.0 report and PDF and is kept unchanged.",
+  "freeze_unchanged": true,
+  "public_replay_equals_published_scores": true,
+  "unchanged_assistant_texts": 36,
+  "study_files_identical_to_simulation_1_0": {
+    "directories": [
+      "simulation/results",
+      "simulation/gold",
+      "simulation/images",
+      "simulation/assets"
+    ],
+    "files_compared": 102,
+    "differences": []
+  },
+  "report_copies_equal": true,
+  "numerical_source_entries": 27,
+  "source_paths_and_json_pointers_resolve": true,
+  "private_path_scan_hits_added_by_this_edition": [],
+  "report_md_sha256": "a781245d4b2021a8eea71fc035cce9c6f91ab0977676a224605fe0b9894d1cb1",
+  "pdf_sha256": "e0c648ff754bdc4133d6ce3e85309ceec8cb049a200f3cfa364c6d4ee900b38f",
+  "pdf_pages": 8,
+  "pdf_encrypted": false,
+  "pdf_document_open_actions": false,
+  "pdf_forbidden_names_found": [],
+  "pdf_strict_parse_all_pages": true,
+  "renderer_sha256": "384c74b56f8c4831b39195dd8a023db62150209e458361213901146dab6a3241",
+  "render_environment": {
+    "python": "3.12.16",
+    "platform": "Linux x86_64",
+    "Pillow": "13.0.0",
+    "ReportLab": "4.4.9",
+    "pypdf": "6.21.4"
+  },
+  "report_number_binding": {
+    "command": "python -B tools/report_binding_check.py paper/REPORT-NUMBER-BINDINGS.json",
+    "pass": true,
+    "bound_claims": 65,
+    "comparisons": 161,
+    "mismatches": 0
+  },
+  "binding_controls": {
+    "command": "python -B -m unittest discover -s tools -p test_report_binding_check.py",
+    "exit_code": 0,
+    "tests_run": 12,
+    "skipped": 0,
+    "result": "OK"
+  },
+  "render_identity_with_viewed_pages": {
+    "tool": "pdftoppm version 22.02.0",
+    "dpi": 80,
+    "pages": [
+      {
+        "page": 1,
+        "identical_to_viewed_image": true,
+        "viewed_image_sha256": "6f512596686c9391fa36177dda6a30ed6b2a8c85f13561503b1a98bc51ccfb90"
+      },
+      {
+        "page": 2,
+        "identical_to_viewed_image": true,
+        "viewed_image_sha256": "318c56f1e47d11982f67b34c1be40a2d1c10bca965b6765ed6b35a48c7a75158"
+      },
+      {
+        "page": 3,
+        "identical_to_viewed_image": true,
+        "viewed_image_sha256": "63e5e57073c31e144e152af7b387e1fe70d890b95db8efd57558ae7e949cb66f"
+      },
+      {
+        "page": 4,
+        "identical_to_viewed_image": true,
+        "viewed_image_sha256": "e3ccf274842d4e9b5865809f653f8dbdf81398a471afcb443f08794070030a0a"
+      },
+      {
+        "page": 5,
+        "identical_to_viewed_image": true,
+        "viewed_image_sha256": "52bd548820183bafd945625c2d3f38aa65b14c54e210f163704fed76944a9b73"
+      },
+      {
+        "page": 6,
+        "identical_to_viewed_image": true,
+        "viewed_image_sha256": "f4a11e6c50998785103b6d05f85c864418836737084509d8aa88d880067b3dab"
+      },
+      {
+        "page": 7,
+        "identical_to_viewed_image": true,
+        "viewed_image_sha256": "0378d62d8c249c1cf689c3596f7abe2a2a1a8595f322806928a3bb25d392f107"
+      },
+      {
+        "page": 8,
+        "identical_to_viewed_image": true,
+        "viewed_image_sha256": "97b6c10bcef8c6e703a72091b5070398ab754888b86af1b22dbd6f9d8f0c7cd5"
+      }
+    ],
+    "all_identical": true
+  },
+  "visual_review": "PASS (producer check): all eight pages viewed at 60 and 80 dpi. Tables 1-4 are legible with no clipping or overflow; long hashes wrap inside their cells; Figure 1 stays with its caption; no heading is separated from its text. Page 4 ends early because Figure 1 moves whole to page 5, and page 6 ends before section 7; no content is lost.",
+  "reviewer": "Producer render check by Anthropic Claude (Desktop Claude, ED eval project (i) & (ii)) on 21 November 2026. It is not an independent review; GPT/Codex Professional Taskings (papers) verifies the package separately.",
+  "status": "PASS"
+}

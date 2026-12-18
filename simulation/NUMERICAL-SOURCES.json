@@ -116,6 +116,37 @@
       "path": "simulation/results/FAILURE-DIAGNOSTICS.json",
       "pointer": "/",
       "additional_path": "simulation/results/ERRORS.json"
+    },
+    {
+      "claim": "post hoc and newly bound report numbers of edition simulation-1.1: every cell of Tables 1-4 except the Table 1 \"Not recorded\" row, and 25 listed sentences",
+      "path": "paper/REPORT-NUMBER-BINDINGS.json",
+      "expression": "recomputed by simulation/report_number_sources.py; compared with the Markdown and the PDF by tools/report_binding_check.py",
+      "limit": "binding covers exactly the listed claims; post hoc quantities are descriptive, not prespecified results"
+    },
+    {
+      "claim": "21 contract-passing responses; 607 of 618 statuses; 105 of 105 non-empty day notes; 21 of 21 global-note lists; 0 of 83 unavailable days flipped",
+      "path": "simulation/results/SCORES.json",
+      "expression": "sums over rows with schema_valid and month_correct",
+      "limit": "post hoc"
+    },
+    {
+      "claim": "75 non-contract status values in the 14 status failures: NOC 44, X 16, A 15",
+      "path": "simulation/results/OBSERVATIONS.json",
+      "expression": "status values outside the contract set in responses whose failure is invalid_json_or_schema: status",
+      "limit": "post hoc"
+    },
+    {
+      "claim": "C04, C07, C09 and C10 invalid in all three renderings; C06 in two; C05 in one",
+      "path": "simulation/results/SCORES.json",
+      "expression": "conditions with schema_valid false or month_correct false, grouped by calendar_id",
+      "limit": "post hoc"
+    },
+    {
+      "claim": "six added day notes: two repeated from another date, three status code A in the note field of an AVAILABLE date, one text absent from the gold notes",
+      "path": "simulation/results/ERRORS.json",
+      "additional_path": "simulation/gold",
+      "expression": "note_mismatches of scorable responses compared with the gold calendar",
+      "limit": "post hoc"
     }
   ],
   "path_base": "repository root"
