@@ -43,7 +43,7 @@ jobs:
           python-version: '3.12'
       - run: 'python -m pip install --only-binary=:all: -r requirements-audit.txt'
       - name: Enforce time-bounded review of unpatched upstream Pillow ImageMath advisory (CVE-2026-137940)
-        run: test "$(date -u +%F)" '<=' '2027-02-01'
+        run: python -c "from datetime import date, datetime, timezone; assert datetime.now(timezone.utc).date() <= date(2027, 2, 1)"
       - run: python -m pip_audit --ignore-vuln CVE-2026-137940 --ignore-vuln GHSA-rr9w-vmjp-9cg9 -r simulation/requirements-report.txt
   report-numbers:
     runs-on: ubuntu-latest
