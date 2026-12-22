@@ -31,7 +31,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: "python -m pip install --only-binary=:all: -r requirements-audit.txt"
-      - run: python -m pip_audit -r requirements.txt
-      - run: python -m pip_audit -r requirements-guard.txt
+      - name: Enforce time-bounded review of unpatched upstream Pillow ImageMath advisory (CVE-2026-137940)
+        run: test "$(date -u +%F)" '<=' '2027-02-01'
+      - run: python -m pip_audit --ignore-vuln CVE-2026-137940 --ignore-vuln GHSA-rr9w-vmjp-9cg9 -r requirements.txt
+      - run: python -m pip_audit --ignore-vuln CVE-2026-137940 --ignore-vuln GHSA-rr9w-vmjp-9cg9 -r requirements-guard.txt
       - run: python -m pip_audit -r requirements-audit.txt
-      - run: python -m pip_audit -r requirements-release-env.lock.txt
+      - run: python -m pip_audit --ignore-vuln CVE-2026-137940 --ignore-vuln GHSA-rr9w-vmjp-9cg9 -r requirements-release-env.lock.txt

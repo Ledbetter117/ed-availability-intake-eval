@@ -7,7 +7,7 @@
     "OpenAI GPT/Codex cross-model H1 affected-delta verifier (2026-12-09T01:08:57Z, 0 unresolved P0 defects, separate from Anthropic Claude r4 producer; continuing separate EGM reviewer).",
     "Founder-authenticated H2 GitHub Security readback (Ledbetter117, 2026-12-18T09:33Z, CLEARED) and Founder-authorized H4 paired receipt binding; not a blinded human or clinical board."
   ],
-  "review_scope": "Completed synthetic/model-reference edition simulation-1.1 (2026-12-22 provenance consolidation & README/protocol polish), exact staged 314-file inventory, 65 bound report claims (161 Markdown/PDF comparisons, 0 mismatches), 12/12 binding tests, regenerated 8-page paper/SIMULATION-PILOT.pdf with consolidated Section 9 provenance disclosure, clickable protocol endpoint links, Node-24/lockfile workflow hardening, and Founder-authenticated GitHub Security & PRG-r2 review.",
+  "review_scope": "Completed synthetic/model-reference edition simulation-1.1 (2026-12-22 provenance consolidation, README/protocol polish & PRG-09 advisory assessment), exact staged 314-file inventory, 65 bound report claims (161 Markdown/PDF comparisons, 0 mismatches), 12/12 binding tests, regenerated 8-page paper/SIMULATION-PILOT.pdf with consolidated Section 9 provenance disclosure, clickable protocol endpoint links, time-bounded PRG-09 exception (expiring 2027-02-01 UTC) for unpatched upstream Pillow==13.0.0 ImageMath CVE-2026-137940 (0 ImageMath imports, PNG/JPEG format gate), and Founder-authenticated GitHub Security & PRG-r2 review.",
   "limitations": [
     "Simulation only; no human study, clinical ratification, staffing safety or labor saving was measured.",
     "Model failures and invalid observations are retained; no inference of general model competence.",
@@ -28,16 +28,16 @@
   "files": {
     ".gitattributes": "c633de68d0f52f1842d2c3ffaf7d88ea606b7f311ee67c3d6c0093f7715ccfcd",
     ".github/dependabot.yml": "efe35b04741cc513b7fecc935d603508aff876b23c82979b0a3300f299c3ea37",
-    ".github/workflows/checks.yml": "f4e0a52299dd1b80762de3da48a80cc6d22f4a0ee1be306ddeae4ad46ee3b99b",
+    ".github/workflows/checks.yml": "ec61237050917757b37765e27cbafd9dcb8993969701aa7c636abac9f87150e5",
     ".github/workflows/public-release-guard.yml": "80d4c2d1d75955bf104ed95698e5c6c1eef0add18080fbf3957fe9505a0e33e3",
-    ".github/workflows/simulation.yml": "3999811934952bbefae010af69f1d08315f24798e30506d040ed54c99ff6e2d0",
+    ".github/workflows/simulation.yml": "2ff696156b08b982143c3ec2c63d2170b856c2ef9ce192810d1d00dd95a6d390",
     ".gitignore": "529421cee09fd3d5584c44094754cd485de9449db0886c55b146e25f726c3f0a",
     ".public-release-exceptions.json": "81297612d698d690d27de3837ae13b8354a7e9c249e3b40f0230ac63a5aba4ba",
     "LICENSE": "f04978fc48f82b25835d3e7b0df7d16319cb4143fccf47c12ef2b1343b4c720b",
     "PUBLIC-RELEASE-POLICY.md": "0db1944376b50dd993c6a72584123ac09bf120f638b71b7315a10485d6847bfe",
     "README.md": "a364ad7801f659deed580c8a73c2935588d4c425bde9a79050d47e95395ebaff",
     "RELEASE-NOTES.md": "b192191dafa21e53cb9dcd49181c34d3f7f19c15f630a3d32a7b8e99b55c2e8a",
-    "SECURITY.md": "6ff1b586d72afea5088de4eb078f7ede9ba9a7e19a947e2261c5c31776151fd4",
+    "SECURITY.md": "bb75a62de1ff37ab941d79bf27c1db31f2275196360840cfd8969dc06e5a7450",
     "V2_TIER_DESIGN.md": "274db064aa343f6225771d880cd994c377c519d5006e9a4949b33dad514eabe1",
     "analysis-v2.md": "eb8abea1d2a2d26974a79899ab1a1903d476a680d170f3d0a08fe8422e26e536",
     "analysis.md": "01927319b32fd70eb9827127643970f9d9e7ea8fe2317085e869308551a9f369",
