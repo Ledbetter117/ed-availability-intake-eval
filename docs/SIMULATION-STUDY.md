@@ -2,7 +2,7 @@
 
 **Edition simulation-1.1, 21 November 2026.** This is an editorial revision of the report released with simulation-2026-11-03. The frozen inputs, model observations, scores and prespecified results are unchanged. The changes are listed in RELEASE-NOTES.md.
 
-Concept and scope: Galen Coulter-Ledbetter. Software implementation, execution analysis and report drafting: AI-assisted (section 9). This statement does not claim human participation in the generated dataset.
+Author: Galen Coulter-Ledbetter, RN, Paramedic (concept, scope and publication authorization; review and tooling disclosure in section 9).
 
 ## Abstract
 

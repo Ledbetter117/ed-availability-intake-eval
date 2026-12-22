@@ -21,8 +21,8 @@ More models do not fix wrong labels, flawed scoring or weak design. Model consen
 
 | Arm | Provider / route | Endpoint | Model | Admission |
 |---|---|---|---|---|
-| `claude` | anthropic / cloud | `https://api.anthropic.com/v1/messages` | TBD at execution | capability check passes; identity recorded |
-| `gpt` | openai / cloud | `https://api.openai.com/v1/chat/completions` | TBD at execution | same; `detail` and output budget fixed before freezing |
+| `claude` | anthropic / cloud | [https://api.anthropic.com/v1/messages](https://api.anthropic.com/v1/messages) | TBD at execution | capability check passes; identity recorded |
+| `gpt` | openai / cloud | [https://api.openai.com/v1/chat/completions](https://api.openai.com/v1/chat/completions) | TBD at execution | same; `detail` and output budget fixed before freezing |
 | `openweight` | ollama_local (or openai_compatible_local) / local | loopback (`127.0.0.1`), or a listed private IP | TBD; must show image input in the capability check | same; weights hash, quantization and runtime recorded |
 
 - The historical Sonnet and Haiku runs (2026-09) are history. They are not fresh arms, and they are reported in their own section, not inside the M2 comparison.
