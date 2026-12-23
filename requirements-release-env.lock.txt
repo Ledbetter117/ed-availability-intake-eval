@@ -3,7 +3,7 @@
 # simulation/requirements-report.txt, with every transitive package pinned. Use it as a constraints file:
 #   python -m pip install -r requirements.txt -r requirements-guard.txt -r simulation/requirements-report.txt -c requirements-release-env.lock.txt
 # It is a record for reproduction, not a new runtime requirement. CI audits it with pip-audit.
-charset-normalizer==3.5.2
+charset-normalizer==3.5.3
 contourpy==1.4.0
 cycler==0.12.1
 fonttools==4.68.0
